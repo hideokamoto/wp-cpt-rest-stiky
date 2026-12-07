@@ -4,6 +4,13 @@ version: 2.1
 # 全ブランチの push でこのファイルを読む。
 
 jobs:
+  # main の必須チェック（ブランチ保護）に指定するジョブ。test ワークフローの phpunit ジョブが全部成功するのを待つ。
+  # 保護には PHP / WordPress のバージョン名ではなくこの 1 本だけを指定するので、下のバージョンを足したり
+  # 変えたりしても保護を変えずに済む。no-op ジョブは何も実行せず、クレジットも使わない。
+  # https://circleci.com/docs/guides/orchestrate/no-op-job-recipes/
+  all-tests-passed:
+    type: no-op
+
   # wp-env で本物の WordPress（tests-cli コンテナ）を立ち上げ、その中で PHPUnit を回す。
   # ひな形は hideokamoto/wp-kyoto-my-functions の .circleci/config.yml。
   # composer も phpunit もコンテナの中で動くので、ホストに PHP は入れない。
@@ -111,3 +118,8 @@ workflows:
           name: phpunit-php8.4-wp-latest
           php_version: "8.4"
           wp_version: latest
+      # 上の phpunit ジョブを足したり名前を変えたりしたら、ここも合わせる。
+      - all-tests-passed:
+          requires:
+            - phpunit-php7.4-wp6.5
+            - phpunit-php8.4-wp-latest
