@@ -113,7 +113,7 @@ await fetch('/wp-json/wp/v2/news/123', {
 
 ## 要件
 
-- WordPress 6.5以上（7.1 まで動作確認済み）
+- WordPress 6.5以上（7.2 まで動作確認済み）
 - PHP 7.4以上
 
 ## 開発

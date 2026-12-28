@@ -106,7 +106,7 @@ jobs:
 
 workflows:
   # PR でも main でも PHPUnit を回す。
-  # - 最新: PHP 8.4 / WordPress 最新（2026-11 時点で 7.1.x）。readme.txt の Tested up to の根拠
+  # - 最新: PHP 8.4 / WordPress 最新（2026-12 時点で 7.2）。readme.txt の Tested up to の根拠
   # - 下限: PHP 7.4 / WordPress 6.5。プラグインヘッダーの Requires PHP / Requires at least の根拠
   test:
     jobs:

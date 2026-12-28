@@ -11,7 +11,7 @@
 
 **Tech Stack:**
 - Pure PHP (7.4+)
-- WordPress 6.5+ (tested up to 7.1)
+- WordPress 6.5+ (tested up to 7.2)
 - No runtime dependencies or build process
 - Single-file architecture
 - Dev-only tooling: PHPUnit on wp-env (`package.json`, `composer.json`, `tests/`), run on CircleCI
@@ -456,7 +456,7 @@ print_r($types);
 - **Update sticky:** `POST /wp-json/wp/v2/{post_type}/{id}` with `{"sticky": true}`
 
 ### WordPress Requirements
-- Version: 6.5+ (tested up to 7.1)
+- Version: 6.5+ (tested up to 7.2)
 - PHP: 7.4+
 - Requires: Custom post types with `show_in_rest = true`
 
